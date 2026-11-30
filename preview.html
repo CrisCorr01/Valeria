@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8f2633">
+  <meta name="description" content="24 días para ti: un diciembre, 24 sorpresas y muchas razones para sonreír.">
+  <meta property="og:title" content="24 días para ti ♡">
+  <meta property="og:description" content="Un diciembre, 24 sorpresas y muchas razones para sonreír.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%99%A1%3C/text%3E%3C/svg%3E">
+  <title>Vista previa · 24 días para ti ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="hero-kicker"><span>✦</span> UNA PEQUEÑA TRADICIÓN <span>✦</span></div>
+      <h1>24 días <em>para ti</em></h1>
+      <p class="hero-subtitle">Un diciembre, 24 sorpresas y muchas razones para sonreír.</p>
+      <p class="hero-note">He preparado algo para ti. Abre una ventanita cada día… y no te adelantes. ♡</p>
+      <div class="garland" aria-hidden="true"><span>✧</span><i></i><span>✦</span><i></i><span>♡</span><i></i><span>✦</span><i></i><span>✧</span></div>
+    </header>
+
+    <section class="calendar-section" aria-label="Calendario de adviento">
+      <div class="calendar-topline">
+        <div>
+          <p class="eyebrow">CUENTA REGRESIVA</p>
+          <h2>Diciembre <span>2026</span></h2>
+        </div>
+        <div class="progress-block">
+          <div class="progress-copy"><span id="progress-label">0 de 24 sorpresas</span><span id="progress-percent">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <p class="calendar-hint"><span>✦</span> Cada puerta guarda un pedacito de esta historia <span>✦</span></p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-heart">♡</div>
+      <p>Con cariño, para alguien muy especial.</p>
+      <small>Hecho especialmente para ti · Navidad 2026</small>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="surprise-modal" aria-hidden="true">
+    <section class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar sorpresa">×</button>
+      <div class="modal-day" id="modal-day">DÍA 01</div>
+      <div class="reveal-stage" id="reveal-stage">
+        <div class="stage-halo" aria-hidden="true"></div>
+        <div class="stage-ring" aria-hidden="true"></div>
+        <div class="stage-orbit" aria-hidden="true"><i style="--k:0">✦</i><i style="--k:1">♡</i><i style="--k:2">✧</i><i style="--k:3">✦</i><i style="--k:4">♡</i><i style="--k:5">✧</i></div>
+        <button type="button" class="stage-icon" id="stage-icon" aria-label="Lanzar más confeti"><span id="stage-art">♡</span></button>
+      </div>
+      <div class="surprise-content">
+        <p class="surprise-category" id="surprise-category">UNA SORPRESA PARA TI</p>
+        <h2 id="surprise-title">Un pequeño detalle</h2>
+        <div class="surprise-message" id="surprise-message"></div>
+        <div class="media-slot" id="media-slot"></div>
+        <div class="surprise-signoff" id="surprise-signoff">Con cariño, siempre. ♡</div>
+      </div>
+      <button class="modal-done" id="modal-done">Guardar este recuerdo <span>♡</span></button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p style="text-align:center;padding:20px">Para abrir las sorpresas necesitas activar JavaScript. ♡</p></noscript>
+  <script>window.FORCE_PREVIEW = true;</script>
+  <script src="script.js"></script>
+</body>
+</html>
