@@ -12,7 +12,7 @@
 const CALENDAR_YEAR = 2026;
 const STORAGE_KEY = "24-dias-para-ti-opened-v1";
 // Registro de aperturas en Google Sheets (ver LEEME-REGISTRO.md). Pega aquí la URL de tu Apps Script; vacío = desactivado.
-const TRACKING_URL = "";
+const TRACKING_URL = "https://script.google.com/macros/s/AKfycbze6xVCM03ykVGaP1cU_grNQAMECk1MA_s39dGIs9CbVwFrEB990Y5RWmVJmGmvm-r8/exec";
 const LAYOUT_DESKTOP = [[[3,2], [2,2], [1,2]], [[1,2], [1,2], [1,2], [1,2], [1,2], [1,2]], [[1,3], [2,3], [1,3], [2,3]], [[2,2], [1,2], [1,2], [2,2]], [[1,2], [2,2], [3,2]], [[1,3], [1,3], [1,3], [3,3]]].flat(); // [columnas, filas] · 6 columnas
 const LAYOUT_TABLET = [[[2,2], [1,2], [1,2]], [[1,2], [1,2], [1,2], [1,2]], [[1,2], [2,2], [1,2]], [[1,2], [1,2], [1,2], [1,2]], [[2,2], [2,2]], [[1,2], [1,2], [2,2]], [[1,2], [1,2], [1,2], [1,2]], [[4,2]]].flat();  // 4 columnas (≤760px)
 const LAYOUT_PHONE = [[[2,2], [1,2]], [[1,2], [1,2], [1,2]], [[1,2], [2,2]], [[1,2], [1,2], [1,2]], [[2,2], [1,2]], [[1,2], [1,2], [1,2]], [[1,2], [2,2]], [[1,2], [1,2], [1,2]], [[2,2], [1,2]], [[1,2], [2,2]]].flat();   // 3 columnas (≤390px)
