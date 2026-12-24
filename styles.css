@@ -135,7 +135,11 @@ h1 em { font-style: italic; font-weight: 500; }
 .calendar-hint { text-align: center; margin: 22px 0 0; font: 500 .88rem 'Playfair Display', serif; color: #9b8178; }
 .calendar-hint span { color: var(--gold); margin: 0 7px; }
 .footer { text-align: center; padding: 34px 0 12px; color: #9a817a; }
-.footer-heart { color: var(--red); font-size: 1.8rem; display: inline-block; animation: heartbeat 1.6s ease-in-out infinite; }
+.footer-heart { color: var(--red); font-size: 1.8rem; display: inline-block; animation: heartbeat 1.6s ease-in-out infinite; background: none; border: 0; padding: 0 8px; font-family: inherit; line-height: 1; cursor: default; position: relative; }
+.footer-heart.ready { cursor: pointer; color: #e8576f; text-shadow: 0 0 14px rgba(232,87,111,.8), 0 0 30px rgba(255,210,122,.7); animation: heartbeat 1.15s ease-in-out infinite; }
+.footer-heart.ready::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid rgba(232,87,111,.55); animation: ping 1.8s ease-out infinite; pointer-events: none; }
+@keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+.footer-heart:focus-visible { outline: 3px solid var(--gold); border-radius: 50%; }
 @keyframes heartbeat { 0%,40%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1.08); } }
 .footer p { font: 600 1.5rem 'Dancing Script', cursive; margin: 5px 0; }
 .footer small { font-size: .7rem; letter-spacing: .06em; }
@@ -215,7 +219,7 @@ h1 em { font-style: italic; font-weight: 500; }
 .surprise-message p.stanza:nth-child(5n)::after { content: "✦"; display: block; margin-top: 26px; font-style: normal; font-size: .8rem; color: var(--cat); opacity: .75; }
 .surprise-message p.stanza-list { font-size: 1.55rem; line-height: 1.95; letter-spacing: .04em; color: var(--title); }
 .modal-backdrop[data-theme="poem"] .surprise-message strong {
-  display: inline-block; margin-top: 6px; font: 400 3.2rem/1.1 'Great Vibes', cursive; font-style: normal; color: #ffd27a;
+  display: inline-block; margin-top: 6px; font: 400 clamp(2.4rem, 9.5vw, 3.2rem)/1.15 'Great Vibes', cursive; font-style: normal; color: #ffd27a;
   text-shadow: 0 0 22px rgba(255,210,122,.65); animation: heartbeat 2.4s ease-in-out infinite;
 }
 .modal-backdrop[data-theme="poem"] .surprise-signoff { font-size: 2.2rem; line-height: 1.25; margin-top: 8px; text-shadow: 0 0 20px rgba(255,210,122,.5); text-wrap: balance; }
