@@ -46,6 +46,20 @@ const surprises = [
 ];
 
 /* ============================================================
+   SORPRESA EXTRA (oculta): aparece al tocar el corazón del pie de página, una vez abierto el día 24.
+   No cuenta como día: no cambia el progreso ni el orden de las 24 puertas.
+   ============================================================ */
+const EXTRA_KEY = "24-dias-para-ti-extra-v1";
+const EXTRA = {
+  "title": "Una cosa más",
+  "category": "LO QUE GUARDÉ PARA EL FINAL",
+  "type": "poem",
+  "art": "💗",
+  "message": "Me quedó una última cosa por decirte, y la guardé aquí, donde solo la encuentra quien se fija en los detalles.\n\nEsta es nuestra primera Navidad juntos, y ojalá sea la primera de muchas.\n\n**Quiero estar contigo toda la vida.**\n\nSin prisa y sin grandes promesas. Solo con la tranquilidad de saber que, si me preguntaran con quién quiero seguir descubriendo lo bonito de los días, ya tengo la respuesta.\n\nNo tienes que contestarme nada hoy. Me basta con que lo sepas.",
+  "signoff": "Con calma y con todo mi cariño."
+};
+
+/* ============================================================
    LÓGICA (no necesitas tocar nada de aquí hacia abajo)
    ============================================================ */
 if (surprises.length !== 24) console.warn(`Hay ${surprises.length} sorpresas; el calendario espera exactamente 24, una por día y en orden.`);
@@ -55,6 +69,7 @@ const grid = document.getElementById("calendar-grid");
 const modal = document.getElementById("surprise-modal");
 const card = modal.querySelector(".surprise-modal");
 const stage = document.getElementById("reveal-stage");
+const secretHeart = document.getElementById("secret-heart");
 const opened = new Set(readOpened());
 let activeDay = null;
 let firstRender = true;
@@ -255,6 +270,7 @@ function renderCalendar() {
   });
   firstRender = false;
   updateProgress();
+  updateSecretHeart();
 }
 function updateProgress() {
   const count = opened.size;
@@ -387,20 +403,22 @@ function stopMedia() {
 }
 
 /* ---------- Modal ---------- */
-function openSurprise(day) {
-  if (!canOpen(day)) { showToast(`Esta ventanita se abre el ${day} de diciembre. ♡`); return; }
-  activeDay = day;
-  const item = surprises[day - 1];
+function openSurprise(day, extraItem) {
+  const isExtra = Boolean(extraItem);
+  if (!isExtra && !canOpen(day)) { showToast(`Esta ventanita se abre el ${day} de diciembre. ♡`); return; }
+  const key = isExtra ? "extra" : day;
+  activeDay = key;
+  const item = isExtra ? extraItem : surprises[day - 1];
   const theme = THEMES[item.theme || item.type] ? (item.theme || item.type) : "letter";
   fxTimers.forEach(clearTimeout); fxTimers = []; FX.clear();
   modal.dataset.theme = theme;
-  document.getElementById("modal-day").textContent = `DÍA ${String(day).padStart(2, "0")}`;
+  document.getElementById("modal-day").textContent = isExtra ? "SORPRESA EXTRA" : `DÍA ${String(day).padStart(2, "0")}`;
   document.getElementById("surprise-category").textContent = item.category || "UNA SORPRESA PARA TI";
   document.getElementById("surprise-title").textContent = item.title;
   document.getElementById("stage-art").textContent = artFor(item, day);
   document.getElementById("surprise-signoff").textContent = item.signoff || "Con cariño. ♡";
   renderMessage(item.message, theme);
-  renderMedia(item, day);
+  renderMedia(item, isExtra ? 25 : day);
 
   modal.classList.add("visible");
   modal.setAttribute("aria-hidden", "false");
@@ -408,8 +426,14 @@ function openSurprise(day) {
   document.body.style.overflow = "hidden";
   document.getElementById("modal-close").focus({ preventScroll: true });
   startMedia(); // dentro del mismo clic, para que el navegador permita el audio
-  fxTimers.push(setTimeout(() => { if (activeDay === day) celebrate(day, theme); }, 560)); // espera a que la tarjeta termine de entrar para centrar bien
+  fxTimers.push(setTimeout(() => { if (activeDay === key) celebrate(isExtra ? "♡" : day, theme); }, 560)); // espera a que la tarjeta termine de entrar para centrar bien
 
+  if (isExtra) {
+    let first = true;
+    try { first = localStorage.getItem(EXTRA_KEY) !== "1"; localStorage.setItem(EXTRA_KEY, "1"); } catch {}
+    trackEvent("extra", { title: item.title, firstTime: first });
+    return;
+  }
   const firstTime = !opened.has(day);
   if (firstTime) { opened.add(day); saveOpened(); renderCalendar(); }
   trackEvent("open", { day, title: item.title, firstTime });
@@ -424,7 +448,7 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   activeDay = null;
-  const doorBtn = lastDay && grid.querySelector(`[data-day="${lastDay}"]`);
+  const doorBtn = lastDay === "extra" ? secretHeart : (lastDay && grid.querySelector(`[data-day="${lastDay}"]`));
   if (doorBtn) doorBtn.focus({ preventScroll: true });
 }
 function showToast(message) {
@@ -437,7 +461,7 @@ function showToast(message) {
 
 document.getElementById("modal-close").addEventListener("click", closeModal);
 document.getElementById("modal-done").addEventListener("click", closeModal);
-document.getElementById("stage-icon").addEventListener("click", () => { if (activeDay) celebrate(activeDay, modal.dataset.theme); });
+document.getElementById("stage-icon").addEventListener("click", () => { if (activeDay) celebrate(activeDay === "extra" ? "♡" : activeDay, modal.dataset.theme); });
 modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
 document.addEventListener("keydown", event => {
   if (!modal.classList.contains("visible")) return;
@@ -448,6 +472,20 @@ document.addEventListener("keydown", event => {
   const first = items[0], last = items[items.length - 1];
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+
+/* ---------- Corazón secreto del pie de página ---------- */
+function updateSecretHeart() {
+  const ready = PREVIEW_MODE || opened.has(24); // se activa cuando ya abrió el día 24
+  secretHeart.disabled = !ready;
+  secretHeart.classList.toggle("ready", ready);
+  secretHeart.setAttribute("aria-label", ready ? "Una última sorpresa" : "Corazón");
+}
+secretHeart.addEventListener("click", () => {
+  if (secretHeart.disabled) return;
+  const r = secretHeart.getBoundingClientRect();
+  FX.burst("front", r.left + r.width / 2, r.top + r.height / 2, 22, { colors: ["#e8576f", "#ffd27a", "#fff", "#ff9eb3"], emojis: ["♡", "✦", "💗"], textShare: .5, life: [.8, 1.2], g: 160, drag: 2, fade: .4 }, { full: true, speed: [160, 380] });
+  openSurprise(0, EXTRA);
 });
 
 /* ---------- Ambiente de fondo ---------- */
